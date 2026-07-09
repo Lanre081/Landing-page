@@ -54,19 +54,21 @@ form.addEventListener("submit", function (e) {
 
     e.preventDefault();
 
+    // Validation
+
     const inputs = form.querySelectorAll("input");
 
     let valid = true;
 
     inputs.forEach(input => {
 
-        if (input.hasAttribute("required") && input.value.trim() === "") {
+        if(input.hasAttribute("required") && input.value.trim() === ""){
 
             valid = false;
 
             input.style.borderColor = "red";
 
-        } else {
+        }else{
 
             input.style.borderColor = "#ddd";
 
@@ -74,7 +76,7 @@ form.addEventListener("submit", function (e) {
 
     });
 
-    if (!valid) {
+    if(!valid){
 
         alert("Please complete all required fields.");
 
@@ -82,12 +84,17 @@ form.addEventListener("submit", function (e) {
 
     }
 
+    // Meta Lead Event
+    if (typeof fbq === "function") {
+       fbq('track', 'CompleteRegistration');
+    
+    }
+
     modal.style.display = "flex";
 
     form.reset();
 
 });
-
 
 // ===============================
 // CLOSE MODAL
@@ -102,3 +109,17 @@ window.addEventListener("click", function (e) {
     }
 
 });
+
+const whatsappBtn = document.getElementById("whatsappBtn");
+
+if (whatsappBtn) {
+
+    whatsappBtn.addEventListener("click", () => {
+
+        if (typeof fbq === "function") {
+            fbq('track', 'Contact');
+        }
+
+    });
+
+}
